@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="nav">
+  <a href="/">Register Student</a>
+  <a href="/view" class="active">View Registrations</a>
+</div>
+
+<div class="count">{{ entries|length }} registration{{ 's' if entries|length != 1 else '' }} found</div>
+
+{% if not entries %}
+  <div class="empty">No registrations yet.</div>
+{% else %}
+  {% for e in entries %}
+  <div class="entry">
+    <div class="entry-name">
+      {{ e.name or '—' }}
+      {% if e.subject %}<span class="entry-badge">{{ e.subject }}</span>{% endif %}
+      {% if e.year %}<span class="entry-badge">{{ e.year }}</span>{% endif %}
+    </div>
+    {% if e.roll_no %}<div class="kv"><span class="kv-k">Roll Number</span><span>{{ e.roll_no }}</span></div>{% endif %}
+    {% if e.age %}<div class="kv"><span class="kv-k">Age</span><span>{{ e.age }}</span></div>{% endif %}
+    {% if e.address %}<div class="kv"><span class="kv-k">Address</span><span>{{ e.address }}</span></div>{% endif %}
+    {% if e.phone %}<div class="kv"><span class="kv-k">Phone</span><span>{{ e.phone }}</span></div>{% endif %}
+    {% if e.email %}<div class="kv"><span class="kv-k">Email</span><span>{{ e.email }}</span></div>{% endif %}
+    {% if e.student_id %}<div class="kv"><span class="kv-k">Student ID</span><span>{{ e.student_id }}</span></div>{% endif %}
+    {% if e.marks %}<div class="kv"><span class="kv-k">Marks</span><span>{{ e.marks }}</span></div>{% endif %}
+    {% if e.center_code %}<div class="kv"><span class="kv-k">Center Code</span><span>{{ e.center_code }}</span></div>{% endif %}
+  </div>
+  {% endfor %}
+{% endif %}
+
+{% endblock %}

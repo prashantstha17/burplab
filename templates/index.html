@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="nav">
+  <a href="/" class="active">Register Student</a>
+  <a href="/view">View Registrations</a>
+</div>
+
+{% if errors %}
+<div class="alert-err">Please fix the errors below before submitting.</div>
+{% endif %}
+
+<form method="POST" action="/register">
+
+  <div class="card">
+    <div class="card-title">Personal Information</div>
+    <div class="row">
+      <div class="field">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" name="name" value="{{ old.name if old else '' }}" placeholder="e.g. Ravi Kumar" class="{{ 'err' if errors and errors.name else '' }}">
+        {% if errors and errors.name %}<div class="errtxt">{{ errors.name }}</div>{% endif %}
+      </div>
+      <div class="field">
+        <label>Age</label>
+        <input type="number" name="age" value="{{ old.age if old else '' }}" placeholder="e.g. 20" min="16" max="30">
+      </div>
+    </div>
+    <div class="field">
+      <label>Address</label>
+      <input type="text" name="address" value="{{ old.address if old else '' }}" placeholder="e.g. 12 Durbar Marg, Kathmandu">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="text" name="phone" value="{{ old.phone if old else '' }}" placeholder="e.g. 9841000000">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ old.email if old else '' }}" placeholder="e.g. ravi@example.com">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Exam Details</div>
+    <div class="row">
+      <div class="field">
+        <label>Roll Number <span class="req">*</span></label>
+        <input type="text" name="roll_no" value="{{ old.roll_no if old else '' }}" placeholder="e.g. 1042" class="{{ 'err' if errors and errors.roll_no else '' }}">
+        {% if errors and errors.roll_no %}<div class="errtxt">{{ errors.roll_no }}</div>{% endif %}
+      </div>
+      <div class="field">
+        <label>Student ID</label>
+        <input type="text" name="student_id" value="{{ old.student_id if old else '' }}" placeholder="e.g. 20810">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Subject <span class="req">*</span></label>
+        <select name="subject" class="{{ 'err' if errors and errors.subject else '' }}">
+          <option value="">-- Select Subject --</option>
+          {% for s in ['Mathematics','Science','English','Computer Science','Nepali'] %}
+          <option value="{{ s }}" {{ 'selected' if old and old.subject == s else '' }}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        {% if errors and errors.subject %}<div class="errtxt">{{ errors.subject }}</div>{% endif %}
+      </div>
+      <div class="field">
+        <label>Year / Grade</label>
+        <select name="year">
+          <option value="">-- Select --</option>
+          {% for y in ['Grade 11','Grade 12','Year 1','Year 2','Year 3','Year 4'] %}
+          <option value="{{ y }}" {{ 'selected' if old and old.year == y else '' }}>{{ y }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Marks Obtained</label>
+        <input type="text" name="marks" value="{{ old.marks if old else '' }}" placeholder="e.g. 75">
+      </div>
+      <div class="field">
+        <label>Exam Center Code</label>
+        <input type="text" name="center_code" value="{{ old.center_code if old else '' }}" placeholder="e.g. 401">
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button type="submit" class="btn btn-primary">Register</button>
+    <button type="reset" class="btn btn-secondary">Clear</button>
+  </div>
+
+</form>
+{% endblock %}
